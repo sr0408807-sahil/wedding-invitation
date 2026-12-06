@@ -9,31 +9,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --gold: #c99738;
-      --gold-light: #f3d48c;
-      --gold-dark: #8e6318;
-      --royal-blue: #0e2454;
-      --deep-navy: #071536;
-      --peacock-teal: #0e6b6e;
+      --gold: #d4a23c;
+      --gold-light: #fae09e;
+      --gold-dark: #8c5f12;
+      --royal-blue: #0b2254;
+      --deep-navy: #061230;
+      --peacock-teal: #0b7a75;
+      --festive-maroon: #7a1632;
       --text-dark: #162138;
-      --text-muted: #50607a;
+      --text-muted: #4b5b75;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text-dark);
-      background: linear-gradient(180deg, #dff3fc 0%, #eef9ff 30%, #f5f9ff 65%, #e3f2fd 100%);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 223, 145, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.25) 0%, transparent 50%),
+        linear-gradient(180deg, #fff6e0 0%, #e0f4ff 32%, #fdf2f8 68%, #e0f2fe 100%);
       overflow-x: hidden;
       line-height: 1.6;
     }
 
-    /* OPENING SHADI CARD COVER OVERLAY */
+    /* OPENING SHADI CARD COVER */
     .invite-cover {
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: radial-gradient(circle at top, #15397a 0%, #091a42 65%, #050e26 100%);
+      background:
+        radial-gradient(circle at center, #1b438a 0%, #091a42 65%, #040b1f 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -42,445 +47,236 @@
     }
     .invite-cover.opened {
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.07);
       visibility: hidden;
       pointer-events: none;
     }
     .cover-frame {
       width: 100%;
       max-width: 390px;
-      border: 2px solid rgba(243, 212, 140, 0.75);
-      border-radius: 30px;
+      border: 2.5px solid rgba(250, 224, 158, 0.85);
+      border-radius: 32px;
       padding: 32px 22px;
       text-align: center;
-      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
-      box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 0 28px rgba(201,151,56,0.22);
-      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
+      box-shadow: 0 25px 65px rgba(0,0,0,0.6), inset 0 0 32px rgba(212,162,60,0.3);
     }
-    .cover-mantra {
-      color: #f7d98c;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      margin-bottom: 10px;
-    }
+    .cover-mantra { color: #fde096; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 10px; }
     .cover-tag {
-      display: inline-block;
-      padding: 6px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(243,212,140,0.6);
-      color: #ffe6a3;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+      display: inline-block; padding: 6px 18px; border-radius: 999px;
+      border: 1px solid rgba(250,224,158,0.65); color: #ffe8ad;
+      font-size: 11px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; margin-bottom: 12px;
     }
     .cover-names {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 40px;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.15;
-      margin: 6px 0;
-      text-shadow: 0 4px 18px rgba(0,0,0,0.4);
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 42px; font-weight: 700; color: #ffffff; line-height: 1.15; margin: 6px 0;
     }
-    .cover-names span { color: #f3d48c; }
-    .cover-date {
-      color: #cfe3ff;
-      font-size: 13.5px;
-      font-weight: 500;
-      letter-spacing: 1px;
-      margin: 10px 0 22px;
-    }
+    .cover-names span { color: #fae09e; }
+    .cover-date { color: #d6e7ff; font-size: 13.5px; margin: 10px 0 22px; }
     .open-card-btn {
-      background: linear-gradient(135deg, #f3d48c 0%, #c99738 55%, #a1711b 100%);
-      color: #091a42;
-      border: 2px solid #fff7df;
-      border-radius: 999px;
-      padding: 14px 30px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(201,151,56,0.45);
-      animation: pulseBtn 1.8s infinite;
+      background: linear-gradient(135deg, #fae09e 0%, #d4a23c 55%, #9e6b14 100%);
+      color: #08173b; border: 2px solid #fff9e6; border-radius: 999px;
+      padding: 14px 30px; font-size: 14px; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 30px rgba(212,162,60,0.5);
+      animation: pulseBtn 1.7s infinite;
     }
-    @keyframes pulseBtn {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
+    @keyframes pulseBtn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+    /* 2 SCROLL-FLYING PEACOCKS */
+    .flying-peacock {
+      position: fixed;
+      width: 82px;
+      height: 82px;
+      z-index: 120;
+      pointer-events: none;
+      transition: transform 0.25s ease-out, top 0.25s ease-out, left 0.25s ease-out, right 0.25s ease-out;
+      filter: drop-shadow(0 8px 14px rgba(6, 18, 48, 0.28));
+    }
+    .peacock-wing {
+      transform-origin: center;
+      animation: flapWing 0.45s ease-in-out infinite alternate;
+    }
+    @keyframes flapWing {
+      from { transform: scaleY(0.86) rotate(-4deg); }
+      to { transform: scaleY(1.12) rotate(5deg); }
     }
 
-    /* FLOATING MOR PANKH & FLOWERS LAYER */
-    .floating-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 50;
-      overflow: hidden;
-    }
+    /* FALLING MOR PANKH & FLOWERS LAYER */
+    .floating-layer { position: fixed; inset: 0; pointer-events: none; z-index: 110; overflow: hidden; }
     .float-item {
       position: absolute;
-      top: -60px;
-      animation: driftDown linear infinite;
-      opacity: 0.88;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+      top: -55px;
+      animation: driftDown linear forwards;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.14));
     }
     @keyframes driftDown {
-      0% { transform: translateY(-60px) translateX(0) rotate(0deg); opacity: 0; }
-      12% { opacity: 0.92; }
-      50% { transform: translateY(50vh) translateX(28px) rotate(180deg); }
-      90% { opacity: 0.85; }
-      100% { transform: translateY(112vh) translateX(-22px) rotate(360deg); opacity: 0; }
+      0% { transform: translateY(-40px) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
+      10% { opacity: 0.96; }
+      50% { transform: translateY(50vh) translateX(30px) rotate(180deg) scale(1); }
+      90% { opacity: 0.9; }
+      100% { transform: translateY(110vh) translateX(-25px) rotate(360deg) scale(0.95); opacity: 0; }
     }
-
-    .container {
+        .container {
       max-width: 480px;
       margin: 0 auto;
       position: relative;
-      background: linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(244,251,255,0.95) 40%, rgba(255,255,255,0.98) 100%);
-      box-shadow: 0 0 45px rgba(14, 36, 84, 0.1);
+      background:
+        radial-gradient(circle at top center, rgba(255, 241, 204, 0.85), transparent 40%),
+        linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(244,251,255,0.95) 50%, rgba(255,248,240,0.98) 100%);
+      box-shadow: 0 0 50px rgba(11, 34, 84, 0.14);
       overflow: hidden;
+      border-left: 1px solid rgba(212,162,60,0.35);
+      border-right: 1px solid rgba(212,162,60,0.35);
     }
-    /* HERO SECTION WITH PEACOCK & BANSURI */
+
+    /* HERO SECTION */
     .hero {
-      padding: 28px 18px 20px;
+      padding: 28px 18px 22px;
       text-align: center;
-      background: radial-gradient(circle at top, #cbe9fa 0%, #eaf6fd 65%, transparent 100%);
+      background:
+        radial-gradient(circle at top, #fde7b2 0%, #d8f1ff 58%, transparent 100%);
+      border-bottom: 1.5px dashed rgba(212,162,60,0.45);
     }
-    .mantra-top {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: var(--gold-dark);
-      margin-bottom: 14px;
-    }
+    .mantra-top { font-size: 13px; font-weight: 700; letter-spacing: 1.3px; color: var(--festive-maroon); margin-bottom: 14px; }
     .monogram-badge {
-      width: 146px;
-      height: 146px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #163b7a 0%, #091b42 100%);
+      width: 148px; height: 148px; margin: 0 auto 14px; border-radius: 50%;
+      background: linear-gradient(145deg, #163b7a 0%, #08183d 100%);
       border: 3px solid var(--gold-light);
-      box-shadow: 0 14px 32px rgba(9, 27, 66, 0.28), inset 0 0 16px rgba(201,151,56,0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      box-shadow: 0 14px 34px rgba(8, 24, 61, 0.3), inset 0 0 18px rgba(212,162,60,0.4);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .monogram-letters {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 42px;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1;
-    }
+    .monogram-letters { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 42px; font-weight: 700; color: #ffffff; line-height: 1; }
     .monogram-letters span { color: var(--gold-light); }
-    .sub-crest {
-      font-size: 9.5px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-top: 6px;
-      font-weight: 700;
-    }
-    .peacock-banner-box {
-      max-width: 350px;
-      margin: 6px auto 0;
-    }
+    .sub-crest { font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); margin-top: 6px; font-weight: 700; }
+    .peacock-banner-box { max-width: 350px; margin: 6px auto 0; }
+
     .section { padding: 30px 18px; position: relative; }
     .section-header { text-align: center; margin-bottom: 22px; }
     .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 1.5px solid rgba(201,151,56,0.5);
-      color: var(--gold-dark);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 999px;
+      background: linear-gradient(135deg, #fffdf7, #fff3d6);
+      border: 1.5px solid rgba(212,162,60,0.55); color: var(--gold-dark);
+      font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px;
     }
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 33px;
-      font-weight: 700;
-      color: var(--royal-blue);
-      line-height: 1.15;
-    }
-    .section-sub {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      max-width: 340px;
-      margin: 8px auto 0;
-    }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 34px; font-weight: 700; color: var(--royal-blue); line-height: 1.15; }
+    .section-sub { font-size: 13.5px; color: var(--text-muted); max-width: 340px; margin: 8px auto 0; }
 
     /* COUPLE CARDS */
     .person-card {
-      background: #ffffff;
-      border-radius: 26px;
-      padding: 26px 18px 22px;
-      text-align: center;
-      border: 1.5px solid rgba(201,151,56,0.38);
-      box-shadow: 0 14px 34px rgba(14, 36, 84, 0.08);
+      background: linear-gradient(180deg, #ffffff 0%, #fffbf2 100%);
+      border-radius: 26px; padding: 26px 18px 22px; text-align: center;
+      border: 1.5px solid rgba(212,162,60,0.45);
+      box-shadow: 0 14px 34px rgba(11, 34, 84, 0.08);
     }
     .arch-frame {
-      width: 158px;
-      height: 184px;
-      margin: 0 auto 14px;
-      border-radius: 85px 85px 22px 22px;
-      padding: 5px;
-      background: linear-gradient(180deg, #e7c270 0%, #b58326 100%);
+      width: 158px; height: 184px; margin: 0 auto 14px; border-radius: 85px 85px 22px 22px;
+      padding: 5px; background: linear-gradient(180deg, #f0cf7d 0%, #b5801e 100%);
     }
     .arch-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 80px 80px 18px 18px;
+      width: 100%; height: 100%; border-radius: 80px 80px 18px 18px;
       background: radial-gradient(circle at top, #fffdf7 0%, #f5e6c4 100%);
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      overflow: hidden; display: flex; align-items: flex-end; justify-content: center;
     }
     .role-badge {
-      display: inline-block;
-      background: var(--royal-blue);
-      color: #ffffff;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      padding: 5px 15px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      display: inline-block; background: var(--festive-maroon); color: #ffffff;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
+      padding: 5px 15px; border-radius: 999px; margin-bottom: 8px;
     }
-    .person-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 31px;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 10px;
-    }
-    .parents-box {
-      background: #f5f9ff;
-      border: 1px solid rgba(14, 36, 84, 0.1);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
+    .person-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 31px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+    .parents-box { background: #f4f8ff; border: 1px solid rgba(11, 34, 84, 0.12); border-radius: 14px; padding: 10px 14px; font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
     .parents-box strong { color: var(--royal-blue); }
-    .sweet-note-line {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 16.5px;
-      color: var(--gold-dark);
-    }
-    .ampersand-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin: 18px 0;
-    }
-    .ampersand-line {
-      height: 1.5px;
-      width: 72px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
+    .sweet-note-line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px; color: var(--gold-dark); }
+    .ampersand-divider { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px 0; }
+    .ampersand-line { height: 1.5px; width: 72px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
     .ampersand-circle {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1.5px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--gold-dark);
+      width: 42px; height: 42px; border-radius: 50%; background: #fffdf7; border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 22px; font-weight: 700; color: var(--festive-maroon);
     }
 
     /* 2 PHOTOS GALLERY */
     .sacred-gallery { display: grid; gap: 18px; }
     .photo-story-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 14px 14px 18px;
-      border: 1.5px solid rgba(201,151,56,0.42);
-      box-shadow: 0 14px 32px rgba(14, 36, 84, 0.08);
-      text-align: center;
+      background: #ffffff; border-radius: 24px; padding: 14px 14px 18px;
+      border: 1.5px solid rgba(212,162,60,0.48); box-shadow: 0 14px 32px rgba(11, 34, 84, 0.09); text-align: center;
     }
     .photo-frame {
-      width: 100%;
-      aspect-ratio: 4 / 4.3;
-      border-radius: 18px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #102a5c, #0e6b6e);
-      margin-bottom: 12px;
-      border: 2px solid var(--gold-light);
+      width: 100%; aspect-ratio: 4 / 4.3; border-radius: 18px; overflow: hidden;
+      background: linear-gradient(135deg, #102a5c, #0b7a75); margin-bottom: 12px; border: 2px solid var(--gold-light);
     }
     .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .photo-caption-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--royal-blue);
-      margin-bottom: 4px;
-    }
+    .photo-caption-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; font-weight: 700; color: var(--royal-blue); margin-bottom: 4px; }
     .photo-caption-note { font-size: 13px; color: var(--text-muted); }
 
-    /* COUNTDOWN & EVENTS & RSVP & FOOTER */
+    /* COUNTDOWN */
     .countdown-box {
-      background: linear-gradient(155deg, #13316b 0%, #071536 100%);
-      border-radius: 26px;
-      padding: 26px 16px;
-      text-align: center;
-      color: #ffffff;
-      border: 2px solid var(--gold);
-      box-shadow: 0 18px 38px rgba(7, 21, 54, 0.26);
+      background: linear-gradient(155deg, #163778 0%, #071433 100%);
+      border-radius: 26px; padding: 26px 16px; text-align: center; color: #ffffff;
+      border: 2px solid var(--gold); box-shadow: 0 18px 38px rgba(7, 20, 51, 0.28);
     }
-    .wedding-date-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 26px;
-      color: #ffe299;
-      margin-bottom: 16px;
-    }
-    .timer-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .timer-tile {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(243,212,140,0.4);
-      border-radius: 14px;
-      padding: 12px 4px;
-    }
-    .timer-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1;
-    }
-    .timer-lbl {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #f3d48c;
-      margin-top: 5px;
-    }
+    .wedding-date-heading { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: #ffe59e; margin-bottom: 16px; }
+    .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .timer-tile { background: rgba(255,255,255,0.11); border: 1px solid rgba(250,224,158,0.45); border-radius: 14px; padding: 12px 4px; }
+    .timer-num { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: #ffffff; line-height: 1; }
+    .timer-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #fae09e; margin-top: 5px; }
     .shower-btn {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(243,212,140,0.6);
-      color: #ffe8ad;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
+      background: linear-gradient(135deg, #fae09e, #d4a23c); border: none; color: #08173b;
+      padding: 10px 20px; border-radius: 999px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+
+    /* MAJEDAR COLORFUL INTERACTIVE WEDDING EVENTS */
+    .events-stack { display: grid; gap: 18px; }
+    .event-card {
+      border-radius: 24px; padding: 22px 18px; position: relative; overflow: hidden;
+      border: 1.5px solid rgba(212,162,60,0.45);
+      box-shadow: 0 12px 28px rgba(11, 34, 84, 0.08);
+      transition: transform 0.25s ease;
       cursor: pointer;
     }
-    .events-stack { display: grid; gap: 16px; }
-    .event-card {
-      border-radius: 22px;
-      padding: 20px 18px;
-      background: #ffffff;
-      border: 1.5px solid rgba(201,151,56,0.38);
-      box-shadow: 0 10px 26px rgba(14, 36, 84, 0.06);
-    }
+    .event-card:active { transform: scale(0.98); }
+    .ev-haldi { background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%); border-color: #eab308; }
+    .ev-mehendi { background: linear-gradient(135deg, #ecfdf5 0%, #bbf7d0 100%); border-color: #16a34a; }
+    .ev-sangeet { background: linear-gradient(135deg, #f5f3ff 0%, #ddd6fe 100%); border-color: #7c3aed; }
+    .ev-baraat { background: linear-gradient(135deg, #fff1f2 0%, #fecdd3 100%); border-color: #e11d48; }
+    .ev-vivah { background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%); border-color: #ea580c; }
+
     .event-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .event-tag { font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--peacock-teal); }
-    .event-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 27px; font-weight: 700; color: var(--royal-blue); }
-    .event-meta { font-size: 13px; font-weight: 600; color: var(--text-dark); margin: 4px 0; }
-    .venue-box { background: #f2f8ff; border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 12.5px; color: var(--text-muted); }
+    .event-tag { font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--festive-maroon); }
+    .event-emoji { font-size: 26px; }
+    .event-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 29px; font-weight: 700; color: var(--royal-blue); }
+    .event-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15.5px; color: #374151; margin-bottom: 8px; }
+    .event-meta { font-size: 13px; font-weight: 700; color: var(--text-dark); margin: 4px 0; }
+    .venue-box { background: rgba(255,255,255,0.85); border-radius: 14px; padding: 10px 12px; margin-top: 10px; font-size: 12.5px; color: var(--text-muted); }
     .venue-box strong { color: var(--royal-blue); display: block; font-size: 13.5px; }
+    .event-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
     .map-btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: var(--royal-blue);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
+      padding: 8px 15px; border-radius: 999px; background: var(--royal-blue);
+      color: #ffffff; text-decoration: none; font-size: 12px; font-weight: 700;
     }
-    .rsvp-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 22px 18px;
-      border: 1.5px solid rgba(201,151,56,0.45);
-      box-shadow: 0 14px 32px rgba(14, 36, 84, 0.08);
+    .celebrate-mini-btn {
+      padding: 8px 14px; border-radius: 999px; background: #ffffff;
+      border: 1px solid var(--gold); color: var(--festive-maroon); font-size: 12px; font-weight: 700; cursor: pointer;
     }
+
+    /* RSVP & FOOTER */
+    .rsvp-card { background: #ffffff; border-radius: 24px; padding: 22px 18px; border: 1.5px solid rgba(212,162,60,0.5); box-shadow: 0 14px 32px rgba(11, 34, 84, 0.08); }
     .form-group { margin-bottom: 12px; }
     .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--royal-blue); margin-bottom: 5px; }
-    .form-input, .form-select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1.5px solid #cbd7ea;
-      font-family: inherit;
-      font-size: 14px;
-    }
+    .form-input, .form-select { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #cbd7ea; font-family: inherit; font-size: 14px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .whatsapp-submit {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .whatsapp-submit { width: 100%; padding: 13px; border: none; border-radius: 14px; background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); color: #ffffff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
     .contact-strip { margin-top: 12px; text-align: center; font-size: 13px; font-weight: 700; color: var(--royal-blue); }
     .contact-strip a { color: var(--peacock-teal); text-decoration: none; }
-    .footer { text-align: center; padding: 28px 18px 0; background: linear-gradient(180deg, transparent, #d9ecfa); }
+    .footer { text-align: center; padding: 28px 18px 0; background: linear-gradient(180deg, transparent, #fde8c8); }
     .thank-you-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 32px; color: var(--royal-blue); }
-    .couple-sign { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 25px; font-weight: 700; color: var(--gold-dark); margin: 8px 0 16px; }
-    .creator-bar {
-      background: #071536;
-      color: #f3d48c;
-      padding: 14px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border-top: 1.5px solid var(--gold);
-      margin: 0 -18px;
-    }
+    .couple-sign { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 25px; font-weight: 700; color: var(--festive-maroon); margin: 8px 0 16px; }
+    .creator-bar { background: #061230; color: #fae09e; padding: 14px; font-size: 12.5px; font-weight: 600; border-top: 1.5px solid var(--gold); margin: 0 -18px; }
     .creator-bar span { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: #ffffff; }
     .music-pill-btn {
-      position: fixed;
-      right: 14px;
-      bottom: 16px;
-      padding: 10px 15px;
-      border-radius: 999px;
-      border: 2px solid #ffffff;
-      background: linear-gradient(135deg, #0e6b6e, #091b42);
-      color: #ffe8ad;
-      font-size: 12px;
-      font-weight: 700;
-      z-index: 100;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+      position: fixed; right: 14px; bottom: 16px; padding: 10px 16px; border-radius: 999px;
+      border: 2px solid #ffe8ad; background: linear-gradient(135deg, #7a1632, #0b2254);
+      color: #ffe8ad; font-size: 12px; font-weight: 700; z-index: 150; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.32);
     }
   </style>
 </head>
@@ -491,10 +287,9 @@
   <div class="cover-frame">
     <div class="cover-mantra">ॐ नमः शिवाय • श्री गणेशाय नमः</div>
     <div class="cover-tag">Royal Wedding Invitation</div>
-    <!-- Mini Peacock Feather Emblem -->
     <svg width="68" height="68" viewBox="0 0 80 80" style="margin:4px auto; display:block;">
-      <path d="M40 74 Q42 45 40 16" stroke="#f3d48c" stroke-width="2.5" fill="none"/>
-      <ellipse cx="40" cy="28" rx="18" ry="22" fill="#18807a" opacity="0.9"/>
+      <path d="M40 74 Q42 45 40 16" stroke="#fae09e" stroke-width="2.5" fill="none"/>
+      <ellipse cx="40" cy="28" rx="18" ry="22" fill="#0b7a75"/>
       <ellipse cx="40" cy="28" rx="12" ry="15" fill="#1d4ed8"/>
       <ellipse cx="40" cy="27" rx="7" ry="9" fill="#facc15"/>
       <circle cx="40" cy="27" r="4.2" fill="#091a42"/>
@@ -505,7 +300,46 @@
   </div>
 </div>
 
-<!-- FLOATING MOR PANKH & FLOWERS -->
+<!-- 2 SCROLL-FLYING PEACOCKS (LEFT & RIGHT) -->
+<div class="flying-peacock" id="peacockLeft" style="top: 18%; left: 6px;">
+  <svg viewBox="0 0 120 120" width="100%" height="100%">
+    <g class="peacock-wing">
+      <ellipse cx="36" cy="54" rx="28" ry="16" transform="rotate(-25 36 54)" fill="#0d9488"/>
+      <ellipse cx="26" cy="48" rx="10" ry="7" transform="rotate(-25 26 48)" fill="#1d4ed8"/>
+      <circle cx="24" cy="47" r="4" fill="#facc15"/>
+      <ellipse cx="32" cy="70" rx="26" ry="14" transform="rotate(15 32 70)" fill="#0f766e"/>
+      <circle cx="20" cy="72" r="4" fill="#facc15"/>
+    </g>
+    <path d="M52 74 C58 55, 74 42, 86 32 C91 28, 98 31, 96 37 C92 47, 80 58, 82 72 C84 85, 68 92, 54 84 Z" fill="#1e40af"/>
+    <path d="M88 29 L86 19 M91 29 L92 18 M94 31 L98 21" stroke="#0d9488" stroke-width="1.8"/>
+    <circle cx="86" cy="18" r="2" fill="#facc15"/>
+    <circle cx="92" cy="17" r="2" fill="#facc15"/>
+    <circle cx="98" cy="20" r="2" fill="#facc15"/>
+    <circle cx="91" cy="34" r="2" fill="#ffffff"/>
+    <path d="M96 35 L106 38 L95 40 Z" fill="#f59e0b"/>
+  </svg>
+</div>
+
+<div class="flying-peacock" id="peacockRight" style="top: 32%; right: 6px;">
+  <svg viewBox="0 0 120 120" width="100%" height="100%" style="transform: scaleX(-1);">
+    <g class="peacock-wing">
+      <ellipse cx="36" cy="54" rx="28" ry="16" transform="rotate(-25 36 54)" fill="#0d9488"/>
+      <ellipse cx="26" cy="48" rx="10" ry="7" transform="rotate(-25 26 48)" fill="#1d4ed8"/>
+      <circle cx="24" cy="47" r="4" fill="#facc15"/>
+      <ellipse cx="32" cy="70" rx="26" ry="14" transform="rotate(15 32 70)" fill="#0f766e"/>
+      <circle cx="20" cy="72" r="4" fill="#facc15"/>
+    </g>
+    <path d="M52 74 C58 55, 74 42, 86 32 C91 28, 98 31, 96 37 C92 47, 80 58, 82 72 C84 85, 68 92, 54 84 Z" fill="#1e40af"/>
+    <path d="M88 29 L86 19 M91 29 L92 18 M94 31 L98 21" stroke="#0d9488" stroke-width="1.8"/>
+    <circle cx="86" cy="18" r="2" fill="#facc15"/>
+    <circle cx="92" cy="17" r="2" fill="#facc15"/>
+    <circle cx="98" cy="20" r="2" fill="#facc15"/>
+    <circle cx="91" cy="34" r="2" fill="#ffffff"/>
+    <path d="M96 35 L106 38 L95 40 Z" fill="#f59e0b"/>
+  </svg>
+</div>
+
+<!-- FALLING MOR PANKH & FLOWERS LAYER -->
 <div class="floating-layer" id="floatingLayer"></div>
 
 <div class="container">
@@ -517,10 +351,8 @@
       <div class="sub-crest">Wedding Invitation</div>
     </div>
 
-    <!-- Beautiful Peacock & Divine Bansuri (Flute) SVG -->
     <div class="peacock-banner-box">
       <svg viewBox="0 0 420 220" width="100%" xmlns="http://www.w3.org/2000/svg">
-        <!-- Golden Bansuri (Flute) -->
         <g transform="rotate(-10 210 145)">
           <rect x="35" y="140" width="350" height="13" rx="6.5" fill="#e0b14c" stroke="#8c6216" stroke-width="1.5"/>
           <rect x="52" y="139" width="8" height="15" fill="#b91c1c"/>
@@ -530,38 +362,28 @@
           <circle cx="195" cy="146.5" r="2.6" fill="#4a3006"/>
           <circle cx="220" cy="146.5" r="2.6" fill="#4a3006"/>
           <circle cx="245" cy="146.5" r="2.6" fill="#4a3006"/>
-          <!-- Hanging Golden Latkan -->
           <path d="M62 154 L54 182 M62 154 L62 186 M62 154 L70 182" stroke="#d97706" stroke-width="2"/>
           <circle cx="62" cy="154" r="4" fill="#dc2626"/>
         </g>
-
-        <!-- Peacock Fan Feathers -->
         <g opacity="0.92">
           <ellipse cx="145" cy="92" rx="18" ry="38" transform="rotate(-38 145 92)" fill="#0d9488"/>
           <ellipse cx="142" cy="84" rx="8" ry="12" transform="rotate(-38 142 84)" fill="#1d4ed8"/>
           <circle cx="140" cy="81" r="4.5" fill="#facc15"/>
-
           <ellipse cx="182" cy="68" rx="19" ry="42" transform="rotate(-16 182 68)" fill="#0f766e"/>
           <ellipse cx="180" cy="58" rx="9" ry="13" transform="rotate(-16 180 58)" fill="#2563eb"/>
           <circle cx="179" cy="55" r="5" fill="#facc15"/>
-
           <ellipse cx="225" cy="64" rx="19" ry="42" transform="rotate(12 225 64)" fill="#0d9488"/>
           <ellipse cx="227" cy="54" rx="9" ry="13" transform="rotate(12 227 54)" fill="#1d4ed8"/>
           <circle cx="228" cy="51" r="5" fill="#facc15"/>
-
           <ellipse cx="264" cy="84" rx="18" ry="38" transform="rotate(34 264 84)" fill="#0f766e"/>
           <ellipse cx="268" cy="76" rx="8" ry="12" transform="rotate(34 268 76)" fill="#2563eb"/>
           <circle cx="270" cy="73" r="4.5" fill="#facc15"/>
         </g>
-
-        <!-- Royal Peacock Body & Neck -->
         <path d="M185 162 C175 130, 192 98, 204 72 C209 62, 220 62, 221 72 C221 88, 212 108, 224 128 C236 146, 232 168, 206 172 C192 174, 187 168, 185 162 Z" fill="#1e40af" stroke="#0f256e" stroke-width="1.5"/>
-        <!-- Peacock Crown -->
         <path d="M208 63 L203 48 M212 62 L212 46 M216 63 L221 49" stroke="#0d9488" stroke-width="1.8"/>
         <circle cx="203" cy="47" r="2.5" fill="#facc15"/>
         <circle cx="212" cy="45" r="2.5" fill="#facc15"/>
         <circle cx="221" cy="48" r="2.5" fill="#facc15"/>
-        <!-- Peacock Eye & Beak -->
         <circle cx="214" cy="70" r="2.4" fill="#ffffff"/>
         <circle cx="214.5" cy="70" r="1.2" fill="#000000"/>
         <path d="M220 71 L231 74 L220 76 Z" fill="#f59e0b"/>
@@ -577,7 +399,6 @@
       <p class="section-sub">Two hearts blessed by the Almighty, stepping into a lifetime of love.</p>
     </div>
 
-    <!-- Groom Card (BOTH EYES FIXED!) -->
     <div class="person-card">
       <div class="arch-frame">
         <div class="arch-inner">
@@ -590,10 +411,8 @@
             <rect x="88" y="128" width="24" height="26" rx="10" fill="#e8b48a"/>
             <ellipse cx="100" cy="102" rx="27" ry="33" fill="#f0be96"/>
             <path d="M100 80 L100 90" stroke="#d92b2b" stroke-width="3" stroke-linecap="round"/>
-            <!-- Left & Right Eyebrows -->
             <path d="M83 95 Q89 92 95 95" stroke="#3b2618" stroke-width="2" fill="none"/>
             <path d="M105 95 Q111 92 117 95" stroke="#3b2618" stroke-width="2" fill="none"/>
-            <!-- BOTH EYES CLEAR -->
             <circle cx="89" cy="100" r="2.6" fill="#1f140d"/>
             <circle cx="111" cy="100" r="2.6" fill="#1f140d"/>
             <path d="M90 116 Q100 122 110 116" stroke="#5c3324" stroke-width="2" fill="none" stroke-linecap="round"/>
@@ -615,7 +434,6 @@
       <div class="ampersand-line"></div>
     </div>
 
-    <!-- Bride Card -->
     <div class="person-card">
       <div class="arch-frame">
         <div class="arch-inner">
@@ -647,7 +465,7 @@
     </div>
   </section>
 
-  <!-- ONLY 2 PHOTOS GALLERY -->
+  <!-- 2 PHOTOS GALLERY -->
   <section class="section">
     <div class="section-header">
       <div class="pill-tag">🌸 Divine Blessings</div>
@@ -657,17 +475,12 @@
 
     <div class="sacred-gallery">
       <div class="photo-story-card">
-        <div class="photo-frame">
-          <img src="shiv1.jpg" alt="Sacred Promise">
-        </div>
+        <div class="photo-frame"><img src="shiv1.jpg" alt="Sacred Promise"></div>
         <div class="photo-caption-title">Hand in Hand Through Eternity</div>
         <div class="photo-caption-note">"When two hearts walk together with faith, every step becomes sacred."</div>
       </div>
-
       <div class="photo-story-card">
-        <div class="photo-frame">
-          <img src="shiv2.jpg" alt="Divine Union">
-        </div>
+        <div class="photo-frame"><img src="shiv2.jpg" alt="Divine Union"></div>
         <div class="photo-caption-title">A Promise Sealed in Heaven</div>
         <div class="photo-caption-note">"Protected by love, patience, and divine grace forever."</div>
       </div>
@@ -688,51 +501,77 @@
         <div class="timer-tile"><div class="timer-num" id="mins">00</div><div class="timer-lbl">Mins</div></div>
         <div class="timer-tile"><div class="timer-num" id="secs">00</div><div class="timer-lbl">Secs</div></div>
       </div>
-      <button type="button" class="shower-btn" onclick="showerFlowers()">🌸 Shower Flowers &amp; Mor Pankh</button>
+      <button type="button" class="shower-btn" onclick="burstFromPeacocks(28)">🦚 Shower Flowers &amp; Mor Pankh</button>
     </div>
   </section>
 
-  <!-- WEDDING EVENTS -->
+  <!-- MAJEDAR INTERACTIVE WEDDING EVENTS -->
   <section class="section">
     <div class="section-header">
-      <div class="pill-tag">🪔 The Celebration</div>
+      <div class="pill-tag">🪔 Royal Festivities</div>
       <h2 class="section-title">Wedding Events</h2>
+      <p class="section-sub">Tap any event card to celebrate with flowers &amp; mor pankh!</p>
     </div>
+
     <div class="events-stack">
-      <div class="event-card">
-        <div class="event-top"><span class="event-tag">Event 01 • Morning</span><span>🌼</span></div>
+      <div class="event-card ev-haldi" onclick="burstFromPeacocks(18)">
+        <div class="event-top"><span class="event-tag">Event 01 • Morning</span><span class="event-emoji">🌼✨</span></div>
         <h3 class="event-name">Haldi Ceremony</h3>
+        <div class="event-tagline">"Golden hues of turmeric, dholak beats &amp; joyful laughter."</div>
         <div class="event-meta">📅 Monday, 25 January 2027 • Morning (Subah)</div>
         <div class="venue-box"><strong>Near Bagaha Plant, Bhore Road</strong>Bagaha Bazar, Gopalganj, Bihar</div>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank">📍 View Location Map</a>
+        <div class="event-actions">
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank" onclick="event.stopPropagation()">📍 Location Map</a>
+          <button type="button" class="celebrate-mini-btn">🌼 Shower Haldi Flowers</button>
+        </div>
       </div>
-      <div class="event-card">
-        <div class="event-top"><span class="event-tag">Event 02 • Afternoon</span><span>🌿</span></div>
+
+      <div class="event-card ev-mehendi" onclick="burstFromPeacocks(18)">
+        <div class="event-top"><span class="event-tag">Event 02 • Afternoon</span><span class="event-emoji">🌿💚</span></div>
         <h3 class="event-name">Mehendi Ceremony</h3>
+        <div class="event-tagline">"Deep henna colors woven with love, songs &amp; blessings."</div>
         <div class="event-meta">📅 Monday, 25 January 2027 • Afternoon (Dopahar)</div>
         <div class="venue-box"><strong>Near Bagaha Plant, Bhore Road</strong>Bagaha Bazar, Gopalganj, Bihar</div>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank">📍 View Location Map</a>
+        <div class="event-actions">
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank" onclick="event.stopPropagation()">📍 Location Map</a>
+          <button type="button" class="celebrate-mini-btn">🌿 Celebrate Mehendi</button>
+        </div>
       </div>
-      <div class="event-card">
-        <div class="event-top"><span class="event-tag">Event 03 • Night</span><span>🎶</span></div>
+
+      <div class="event-card ev-sangeet" onclick="burstFromPeacocks(18)">
+        <div class="event-top"><span class="event-tag">Event 03 • Night</span><span class="event-emoji">🎶💃</span></div>
         <h3 class="event-name">Sangeet Night</h3>
+        <div class="event-tagline">"A musical night of dance, family fun &amp; sparkling celebrations."</div>
         <div class="event-meta">📅 Monday, 25 January 2027 • Night (Raat)</div>
         <div class="venue-box"><strong>Near Bagaha Plant, Bhore Road</strong>Bagaha Bazar, Gopalganj, Bihar</div>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank">📍 View Location Map</a>
+        <div class="event-actions">
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank" onclick="event.stopPropagation()">📍 Location Map</a>
+          <button type="button" class="celebrate-mini-btn">🎶 Dance &amp; Flowers</button>
+        </div>
       </div>
-      <div class="event-card">
-        <div class="event-top"><span class="event-tag">Event 04 • Evening</span><span>🐎</span></div>
+
+      <div class="event-card ev-baraat" onclick="burstFromPeacocks(22)">
+        <div class="event-top"><span class="event-tag">Event 04 • Evening</span><span class="event-emoji">🐎🎺</span></div>
         <h3 class="event-name">Swagat &amp; Baraat</h3>
+        <div class="event-tagline">"Grand royal entry of the groom with shehnai, lights &amp; dhol!"</div>
         <div class="event-meta">📅 Wednesday, 27 January 2027 • Evening Onwards</div>
         <div class="venue-box"><strong>Near Bagaha Plant, Bhore Road</strong>Bagaha Bazar, Gopalganj, Bihar</div>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank">📍 View Location Map</a>
+        <div class="event-actions">
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank" onclick="event.stopPropagation()">📍 Location Map</a>
+          <button type="button" class="celebrate-mini-btn">🎺 Welcome Baraat</button>
+        </div>
       </div>
-      <div class="event-card">
-        <div class="event-top"><span class="event-tag">Event 05 • Main Ceremony</span><span>🦚</span></div>
+
+      <div class="event-card ev-vivah" onclick="burstFromPeacocks(26)">
+        <div class="event-top"><span class="event-tag">Event 05 • Main Ceremony</span><span class="event-emoji">🦚🔥</span></div>
         <h3 class="event-name">Shubh Vivah (Phere)</h3>
+        <div class="event-tagline">"Seven sacred vows around the holy fire for seven lifetimes."</div>
         <div class="event-meta">📅 Wednesday, 27 January 2027 • 04:00 AM (Subah 4:00 Baje)</div>
         <div class="venue-box"><strong>Near Bagaha Plant, Bhore Road</strong>Bagaha Bazar, Gopalganj, Bihar</div>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank">📍 View Location Map</a>
+        <div class="event-actions">
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank" onclick="event.stopPropagation()">📍 Location Map</a>
+          <button type="button" class="celebrate-mini-btn">🦚 Bless the Couple</button>
+        </div>
       </div>
     </div>
   </section>
@@ -767,38 +606,81 @@
   </footer>
 </div>
 
-<button type="button" class="music-pill-btn" id="musicBtn" onclick="toggleMusic()">🎵 <span id="musicLabel">Play Music</span></button>
+<button type="button" class="music-pill-btn" id="musicBtn" onclick="toggleMusic()">🎺 <span id="musicLabel">Shadi Music</span></button>
 
 <script>
   const floatingLayer = document.getElementById('floatingLayer');
-  const morPankhSVG = `<svg width="30" height="44" viewBox="0 0 60 88"><path d="M30 84 Q32 50 30 14" stroke="#c99738" stroke-width="2.2" fill="none"/><ellipse cx="30" cy="30" rx="18" ry="23" fill="#0d9488"/><ellipse cx="30" cy="30" rx="12" ry="15" fill="#1d4ed8"/><ellipse cx="30" cy="29" rx="7" ry="9" fill="#facc15"/><circle cx="30" cy="29" r="4" fill="#091a42"/></svg>`;
+  const peacockLeft = document.getElementById('peacockLeft');
+  const peacockRight = document.getElementById('peacockRight');
+
+ 
+    const morPankhSVG = `<svg width="28" height="42" viewBox="0 0 60 88"><path d="M30 84 Q32 50 30 14" stroke="#c99738" stroke-width="2.2" fill="none"/><ellipse cx="30" cy="30" rx="18" ry="23" fill="#0d9488"/><ellipse cx="30" cy="30" rx="12" ry="15" fill="#1d4ed8"/><ellipse cx="30" cy="29" rx="7" ry="9" fill="#facc15"/><circle cx="30" cy="29" r="4" fill="#091a42"/></svg>`;
   const flowerSVGs = [
     `<svg width="24" height="24" viewBox="0 0 40 40"><circle cx="20" cy="10" r="7" fill="#fb7185"/><circle cx="30" cy="20" r="7" fill="#f43f5e"/><circle cx="20" cy="30" r="7" fill="#fb7185"/><circle cx="10" cy="20" r="7" fill="#f43f5e"/><circle cx="20" cy="20" r="5" fill="#facc15"/></svg>`,
     `<svg width="24" height="24" viewBox="0 0 40 40"><circle cx="20" cy="10" r="7" fill="#fbbf24"/><circle cx="30" cy="20" r="7" fill="#f59e0b"/><circle cx="20" cy="30" r="7" fill="#fbbf24"/><circle cx="10" cy="20" r="7" fill="#f59e0b"/><circle cx="20" cy="20" r="5" fill="#dc2626"/></svg>`
   ];
 
-  function spawnFloatingItems(count, fastBurst) {
+  function dropItem(xPercent, startTopPx, isFeather) {
+    const el = document.createElement('div');
+    el.className = 'float-item';
+    el.innerHTML = isFeather ? morPankhSVG : flowerSVGs[Math.floor(Math.random() * 2)];
+    el.style.left = Math.max(2, Math.min(92, xPercent)) + 'vw';
+    el.style.top = startTopPx + 'px';
+    const dur = 5 + Math.random() * 4.5;
+    el.style.animationDuration = dur + 's';
+    floatingLayer.appendChild(el);
+    setTimeout(() => el.remove(), dur * 1000);
+  }
+
+  function burstFromPeacocks(count) {
+    const p1 = peacockLeft.getBoundingClientRect();
+    const p2 = peacockRight.getBoundingClientRect();
     for (let i = 0; i < count; i++) {
-      const el = document.createElement('div');
-      el.className = 'float-item';
-      el.innerHTML = i % 2 === 0 ? morPankhSVG : flowerSVGs[i % 2];
-      el.style.left = Math.random() * 96 + 'vw';
-      el.style.animationDuration = (fastBurst ? (4 + Math.random() * 4) : (9 + Math.random() * 7)) + 's';
-      el.style.animationDelay = (fastBurst ? (Math.random() * 1.5) : (Math.random() * 7)) + 's';
-      floatingLayer.appendChild(el);
-      if (fastBurst) setTimeout(() => el.remove(), 9000);
+      setTimeout(() => {
+        const fromLeft = i % 2 === 0;
+        const rect = fromLeft ? p1 : p2;
+        const xVw = ((rect.left + rect.width / 2) / window.innerWidth) * 100 + (Math.random() * 18 - 9);
+        dropItem(xVw, rect.top + 30, i % 2 === 0);
+      }, i * 95);
     }
   }
-  spawnFloatingItems(18, false);
+
+  setInterval(() => {
+    dropItem(Math.random() * 94, -30, Math.random() > 0.45);
+  }, 1100);
+
+  let lastScrollY = window.scrollY;
+  let lastDropTime = 0;
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    const wave = Math.sin(sy * 0.012);
+    const wave2 = Math.cos(sy * 0.012);
+    const goingDown = sy >= lastScrollY;
+
+    peacockLeft.style.top = (18 + (sy % 220) * 0.14) + '%';
+    peacockLeft.style.left = (6 + (wave + 1) * 18) + 'px';
+    peacockLeft.style.transform = `rotate(${goingDown ? 10 : -12}deg) scale(${1 + wave * 0.06})`;
+
+    peacockRight.style.top = (28 + ((sy + 110) % 220) * 0.14) + '%';
+    peacockRight.style.right = (6 + (wave2 + 1) * 18) + 'px';
+    peacockRight.style.transform = `rotate(${goingDown ? -10 : 12}deg) scale(${1 + wave2 * 0.06})`;
+
+    const now = Date.now();
+    if (now - lastDropTime > 260) {
+      lastDropTime = now;
+      const p1 = peacockLeft.getBoundingClientRect();
+      const p2 = peacockRight.getBoundingClientRect();
+      dropItem(((p1.left + 30) / window.innerWidth) * 100, p1.top + 40, true);
+      dropItem(((p2.left + 30) / window.innerWidth) * 100, p2.top + 40, false);
+    }
+    lastScrollY = sy;
+  }, { passive: true });
 
   function openWeddingCard() {
     document.getElementById('inviteCover').classList.add('opened');
     ensureAudioPlaying();
-    showerFlowers();
-  }
-
-  function showerFlowers() {
-    spawnFloatingItems(26, true);
+    burstFromPe
+        burstFromPeacocks(28);
   }
 
   const targetDate = new Date('January 27, 2027 04:00:00').getTime();
@@ -823,33 +705,67 @@
     window.open(`https://wa.me/917738534756?text=${msg}`, '_blank');
   }
 
-  let audioCtx = null, isPlaying = false, melodyTimer = null, userPaused = false;
-  function playNote(freq) {
+  let audioCtx = null, isPlaying = false, shadiTimer = null, userPaused = false;
+  function playShehnaiAndDhol(freq, step) {
     if (!audioCtx || audioCtx.state !== 'running') return;
-    const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-    osc.type = 'triangle';
+    const now = audioCtx.currentTime;
+
+    const osc = audioCtx.createOscillator();
+    const oscHarm = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    oscHarm.type = 'triangle';
     osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.11, now + 0.1);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(now); osc.stop(now + 1.4);
+    oscHarm.frequency.setValueAtTime(freq * 2, now);
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1150, now);
+    filter.Q.setValueAtTime(2.2, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.085, now + 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+
+    osc.connect(filter); oscHarm.connect(filter);
+    filter.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); oscHarm.start(now);
+    osc.stop(now + 0.44); oscHarm.stop(now + 0.44);
+
+    if (step % 2 === 0) {
+      const dhol = audioCtx.createOscillator();
+      const dGain = audioCtx.createGain();
+      dhol.type = 'sine';
+      dhol.frequency.setValueAtTime(step % 4 === 0 ? 135 : 210, now);
+      dhol.frequency.exponentialRampToValueAtTime(55, now + 0.16);
+      dGain.gain.setValueAtTime(0.14, now);
+      dGain.gain.exponentialRampToValueAtTime
+(0.001, now + 0.18);
+      dhol.connect(dGain); dGain.connect(audioCtx.destination);
+      dhol.start(now); dhol.stop(now + 0.19);
+    }
   }
+
   function ensureAudioPlaying() {
     if (userPaused) return;
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
     if (!isPlaying) {
       isPlaying = true;
-      document.getElementById('musicLabel').textContent = 'Music On';
-      const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
-      let idx = 0; playNote(notes[0]);
-      melodyTimer = setInterval(() => { if (isPlaying) { idx = (idx + 1) % notes.length; playNote(notes[idx]); } }, 850);
+      document.getElementById('musicLabel').textContent = 'Shehnai On';
+      const tune = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 493.88, 440.00, 369.99, 440.00, 329.63, 293.66];
+      let step = 0;
+      playShehnaiAndDhol(tune[0], 0);
+      shadiTimer = setInterval(() => {
+        if (!isPlaying) return;
+        step++;
+        playShehnaiAndDhol(tune[step % tune.length], step);
+      }, 380);
     }
   }
+
   function toggleMusic() {
     if (!isPlaying) { userPaused = false; ensureAudioPlaying(); }
-    else { userPaused = true; isPlaying = false; document.getElementById('musicLabel').textContent = 'Play Music'; clearInterval(melodyTimer); }
+    else { userPaused = true; isPlaying = false; document.getElementById('musicLabel').textContent = 'Shadi Music'; clearInterval(shadiTimer); }
   }
 </script>
 </body>
