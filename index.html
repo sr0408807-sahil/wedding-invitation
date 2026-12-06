@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gitesh & Sujata — Sacred Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c99738;
+      --gold-light: #f0d48a;
+      --gold-dark: #946616;
+      --royal-blue: #12487a;
+      --deep-navy: #07223d;
+      --text-dark: #152536;
+      --text-muted: #50667c;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --shadow-soft: 0 18px 42px rgba(12, 52, 92, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, #cce7fa 0%, #eef7fe 18%, #f8fbff 50%, #ebf6fd 82%, #d5edfc 100%);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      background: linear-gradient(180deg, rgba(205,233,251,0.78) 0%, rgba(246,251,255,0.94) 22%, rgba(255,255,255,0.96) 55%, rgba(235,247,255,0.95) 85%, rgba(205,234,252,0.9) 100%);
+      box-shadow: 0 0 60px rgba(10, 48, 88, 0.09);
+      overflow: hidden;
+    }
+
+    /* Ambient Floating Petals */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 11px;
+      height: 15px;
+      border-radius: 70% 10% 70% 10%;
+      opacity: 0.55;
+      animation: fallPetal linear infinite;
+    }
+    @keyframes fallPetal {
+      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(25px); opacity: 0; }
+    }
+
+    /* HERO COVER */
+    .hero {
+      position: relative;
+      padding: 40px 20px 18px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 28%, #ffffff 0%, #d4ecfc 55%, #b9e0f9 100%);
+      border-bottom: 1px solid rgba(201, 151, 56, 0.25);
+    }
+
+    .mantra-top {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      color: var(--gold-dark);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .monogram-badge {
+      width: 152px;
+      height: 152px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 62%, #fcf5e6 100%);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 12px 32px rgba(201, 151, 56, 0.3), inset 0 0 0 5px rgba(201, 151, 56, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: gentlePulse 3s ease-in-out infinite;
+    }
+    .monogram-badge:active { transform: scale(0.95); }
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 12px 32px rgba(201, 151, 56, 0.28), inset 0 0 0 5px rgba(201, 151, 56, 0.16); }
+      50% { box-shadow: 0 18px 42px rgba(201, 151, 56, 0.48), inset 0 0 0 6px rgba(201, 151, 56, 0.3); }
+    }
+
+    .trishul-mini {
+      width: 22px;
+      height: 22px;
+      fill: var(--gold);
+      margin-bottom: 4px;
+    }
+    .monogram-letters {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 31px;
+      font-weight: 700;
+      color: var(--text-dark);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .monogram-letters span {
+      color: var(--gold);
+      font-style: italic;
+      font-size: 27px;
+    }
+    .tap-open-label {
+      margin-top: 8px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+    }
+
+    .shivling-wrap {
+      max-width: 390px;
+      margin: 0 auto -6px;
+    }
+    .shivling-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 24px rgba(15, 55, 95, 0.14));
+    }
+
+    /* COMMON SECTION HEADERS */
+    .section {
+      padding: 44px 20px;
+      position: relative;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(18, 72, 122, 0.14);
+      box-shadow: 0 6px 16px rgba(18, 72, 122, 0.06);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--royal-blue);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #0e1d2f;
+      line-height: 1.15;
+    }
+    .section-sub {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 335px;
+      margin-inline: auto;
+    }
+
+    /* DIVINE UNION (GROOM & BRIDE) */
+    .person-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 24px 20px 26px;
+      text-align: center;
+      border: 1.5px solid rgba(201, 151, 56, 0.38);
+      box-shadow: var(--shadow-soft);
+    }
+    .arch-frame {
+      width: 210px;
+      height: 240px;
+      margin: 0 auto 18px;
+      border-radius: 110px 110px 18px 18px;
+      border: 3px solid var(--gold);
+      background: linear-gradient(180deg, #fdf7eb 0%, #f3e4c3 100%);
+      padding: 6px;
+      box-shadow: 0 10px 26px rgba(201, 151, 56, 0.22);
+      overflow: hidden;
+    }
+    .arch-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 102px 102px 13px 13px;
+      background: radial-gradient(circle at 50% 30%, #fffdf8 0%, #f6e7c8 70%, #ebd19e 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .role-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #134e84, #0b355c);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .person-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: #0e1d2f;
+      margin-bottom: 12px;
+    }
+    .parents-box {
+      background: #f7fbff;
+      border: 1px solid rgba(18, 72, 122, 0.14);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-size: 13.5px;
+      color: #24384d;
+      line-height: 1.55;
+    }
+    .parents-box strong {
+      color: var(--royal-blue);
+      font-weight: 600;
+    }
+    .sweet-note-line {
+      margin-top: 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: var(--gold-dark);
+    }
+
+    .ampersand-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px 0;
+    }
+    .ampersand-line {
+      height: 1px;
+      width: 68px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .ampersand-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--gold-dark);
+      box-shadow: 0 6px 16px rgba(201, 151, 56, 0.18);
+    }
+
+    /* SACRED SHIV-SHAKTI PHOTO SHOWCASE */
+    .sacred-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .photo-story-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 12px 12px 18px;
+      border: 1.5px solid rgba(201, 151, 56, 0.35);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+    .photo-frame {
+      width: 100%;
+      height: 310px;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #103c66 0%, #1c5b94 50%, #d4a348 100%);
+      border: 1px solid rgba(201, 151, 56, 0.3);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-caption-title {
+      margin-top: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #0e1d2f;
+    }
+    .photo-caption-note {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 0 10px;
+    }
+
+    /* LOVE & BLESSING NOTES CAROUSEL / CARDS */
+    .notes-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .quote-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      padding: 22px 20px;
+      text-align: center;
+      border: 1px solid rgba(201, 151, 56, 0.28);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+    .quote-icon {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18.5px;
+      color: #203347;
+      line-height: 1.55;
+    }
+    .quote-author {
+      margin-top: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--royal-blue);
+      text-transform: uppercase;
+    }
+
+    /* INTERACTIVE TRISHUL COUNTDOWN */
+    .trishul-box {
+      background: radial-gradient(circle at 50% 25%, #0e3d6b 0%, #06213c 75%, #041629 100%);
+      border-radius: 26px;
+      padding: 40px 22px;
+      text-align: center;
+      color: #ffffff;
+      border: 2px solid rgba(201, 151, 56, 0.55);
+      box-shadow: 0 22px 46px rgba(6, 33, 60, 0.28);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .trishul-box:active { transform: scale(0.98); }
+    .trishul-medallion {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,151,56,0.22) 0%, rgba(201,151,56,0.06) 100%);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 30px rgba(201, 151, 56, 0.35);
+    }
+    .tap-tag-pill {
+      position: absolute;
+      top: 6px;
+      right: -10px;
+      background: #e53935;
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+      box-shadow: 0 4px 10px rgba(229, 57, 53, 0.45);
+    }
+    .trishul-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 27px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .reveal-btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 198, 119, 0.65);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f6dc9c;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+    }
+
+    /* REVEALED COUNTDOWN CARD (Like Screenshot) */
+    .countdown-revealed {
+      display: none;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      padding: 28px 18px 24px;
+      text-align: center;
+      border: 1.5px solid rgba(18, 72, 122, 0.16);
+      box-shadow: var(--shadow-soft);
+      animation: popReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popReveal {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .wedding-date-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 27px;
+      font-weight: 700;
+      color: #0e1d2f;
+      margin-bottom: 18px;
+    }
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .timer-box {
+      background: #f5faff;
+      border: 1px solid rgba(18, 72, 122, 0.15);
+      border-radius: 16px;
+      padding: 14px 6px;
+      box-shadow: 0 4px 12px rgba(18, 72, 122, 0.05);
+    }
+    .timer-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 31px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      line-height: 1;
+    }
+    .timer-lbl {
+      margin-top: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .replay-btn {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(18, 72, 122, 0.18);
+      background: #ffffff;
+      color: var(--royal-blue);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(18, 72, 122, 0.07);
+    }
+    .replay-btn:active { transform: scale(0.95); }
+
+    /* WEDDING EVENTS CARDS */
+    .events-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .event-card {
+      border-radius: 26px;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(201, 151, 56, 0.32);
+      box-shadow: var(--shadow-soft);
+    }
+    .event-haldi { background: linear-gradient(160deg, #fffdf4 0%, #fef3c7 55%, #fde68a 100%); }
+    .event-mehendi { background: linear-gradient(160deg, #f4fbf6 0%, #dcfce7 55%, #bbf7d0 100%); }
+    .event-sangeet { background: linear-gradient(160deg, #f3f7ff 0%, #dbeafe 55%, #bfdbfe 100%); }
+    .event-baraat { background: linear-gradient(160deg, #fff7ed 0%, #ffedd5 55%, #fed7aa 100%); }
+    .event-shadi {
+      background: linear-gradient(160deg, #fdf4f6 0%, #fce7f3 50%, #e0f2fe 100%);
+      border: 2px solid var(--gold);
+    }
+
+    .event-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .event-num {
+      background: var(--royal-blue);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .event-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(201, 151, 56, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+    .event-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 31px;
+      font-weight: 700;
+      color: #0e1d2f;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .event-note {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #364a5e;
+      margin-bottom: 14px;
+    }
+    .event-detail-pill {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(18, 72, 122, 0.12);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #16283c;
+      text-align: center;
+    }
+    .venue-detail-box {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(18, 72, 122, 0.12);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .venue-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0e1d2f;
+    }
+    .venue-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .map-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #165996 0%, #0d3b66 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(13, 59, 102, 0.24);
+    }
+
+    /* RSVP FORM CARD */
+    .rsvp-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 26px 20px;
+      border: 1.5px solid rgba(18, 72, 122, 0.15);
+      box-shadow: var(--shadow-soft);
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--royal-blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 1.5px solid #dce7f2;
+      background: #f9fcff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-dark);
+      outline: none;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 10px;
+    }
+    .whatsapp-submit {
+      width: 100%;
+      margin-top: 6px;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #138a53 0%, #0c693e 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 10px 24px rgba(12, 105, 62, 0.28);
+    }
+    .contact-strip {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f2f8fe;
+      border: 1px dashed rgba(18, 72, 122, 0.25);
+      text-align: center;
+      font-size: 13px;
+      color: #1f354b;
+    }
+    .contact-strip a {
+      color: var(--royal-blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* FOOTER & CREATOR CREDIT */
+    .footer {
+      text-align: center;
+      padding: 36px 20px 0;
+      background: linear-gradient(180deg, rgba(235,247,255,0) 0%, #cbe7fa 100%);
+    }
+    .thank-you-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 38px;
+      font-weight: 700;
+      color: #0e1d2f;
+      margin: 6px 0 10px;
+    }
+    .thank-you-msg {
+      font-size: 13.5px;
+      color: #364d63;
+      max-width: 325px;
+      margin: 0 auto 14px;
+    }
+    .couple-sign {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      margin-bottom: 16px;
+    }
+    .shiv-parvati-banner {
+      max-width: 380px;
+      margin: 0 auto;
+      display: block;
+    }
+    .creator-bar {
+      background: #07223d;
+      color: #f4e4bd;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border-top: 1.5px solid rgba(201, 151, 56, 0.45);
+    }
+    .creator-bar span {
+      color: #ffd166;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* FLOATING MUSIC BUTTON WITH LABEL */
+    .music-pill-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 2p
